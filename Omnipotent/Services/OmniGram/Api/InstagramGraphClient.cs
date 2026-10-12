@@ -203,7 +203,7 @@ namespace Omnipotent.Services.OmniGram.Api
                 new("client_secret", appSecret),
                 new("access_token", shortLivedToken),
             };
-            var json = await SendAsync(HttpMethod.Get, $"{GraphHost}/access_token?{Encode(query)}", null, "oauth/exchange", ct);
+            var json = await SendAsync(HttpMethod.Post, $"{GraphHost}/access_token", query, "oauth/exchange", ct);
             return ParseLongLived(json, "oauth/exchange");
         }
 
@@ -214,7 +214,7 @@ namespace Omnipotent.Services.OmniGram.Api
                 new("grant_type", "ig_refresh_token"),
                 new("access_token", token),
             };
-            var json = await SendAsync(HttpMethod.Get, $"{GraphHost}/refresh_access_token?{Encode(query)}", null, "oauth/refresh", ct);
+            var json = await SendAsync(HttpMethod.Post, $"{GraphHost}/refresh_access_token", query, "oauth/refresh", ct);
             return ParseLongLived(json, "oauth/refresh");
         }
 
